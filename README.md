@@ -28,6 +28,14 @@ Bu paket, Claude dışında kendi alan adında, herkese açık yayınlamak için
 - Durak metinleri `efes.html` içindeki `DURAKLAR` listesindedir. Yayından önce sahada yürünüp bir uzmana okutulmalıdır.
 - `sw.js` içindeki `KAYIT` adını (ör. `efes-v2`) her büyük güncellemede değiştir; böylece eski kopyalar temizlenir.
 
+## Saha rehberleri (/field)
+
+- Efes'teki Gezi'nin aynısı Hierapolis-Pamukkale, Troya ve Bergama için de var: `/field/hierapolis-pamukkale`, `/field/troy`, `/field/pergamon`, dizin `/field/`.
+- Metinler (TR + EN) `saha-veri.js` içinde. Değiştirince `node scripts/saha-sayfa.mjs`, ardından `node scripts/sayfalar.mjs`, `python3 scripts/rehber-sayfalari.py` ve `python3 scripts/sitemap.py` çalıştır. Sayfaları elle düzenleme.
+- Yeni bir yer eklemek için `saha-veri.js`'e bir giriş, `scripts/rehber-sayfalari.py` içindeki `SAHA` listesine bir satır ve `sw.js` `TEMEL` listesine sayfanın adresini ekle.
+- Etkileşim `saha.js`, görünüm `saha.css`. İlk mühür, yeri Felsefe Pasaportu'na (`fh-muhur`) da işler.
+- Durak metinleri yayından önce sahada yürünüp bir uzmana okutulmalıdır.
+
 ## Nasıl çalışıyor?
 
 - **Kâtip:** Tarayıcı, sorularını `/api/katip` adresine gönderir. Sunucu fonksiyonu bunları senin API anahtarınla Anthropic’e iletir ve cevabı geri döndürür.

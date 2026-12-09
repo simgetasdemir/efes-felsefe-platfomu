@@ -10,6 +10,7 @@
   <url><loc>https://antikyol.com/efes</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://antikyol.com/privacy</loc><lastmod>2026-12-09</lastmod><priority>0.2</priority></url>
   <url><loc>https://antikyol.com/shop</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
+  <url><loc>https://antikyol.com/field/</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://antikyol.com/places/ani</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://antikyol.com/places/aphrodisias</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://antikyol.com/places/assos</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
@@ -59,6 +60,9 @@
   <url><loc>https://antikyol.com/guides/where-to-stay-in-ephesus</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://antikyol.com/guides/where-to-stay-in-istanbul</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://antikyol.com/guides/where-to-stay-in-pamukkale</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
+  <url><loc>https://antikyol.com/field/hierapolis-pamukkale</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
+  <url><loc>https://antikyol.com/field/pergamon</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
+  <url><loc>https://antikyol.com/field/troy</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
   <url><loc>https://antikyol.com/walk/ani</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://antikyol.com/walk/aphrodisias</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://antikyol.com/walk/assos</loc><lastmod>2026-12-09</lastmod><priority>0.6</priority></url>

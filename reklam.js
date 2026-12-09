@@ -11,7 +11,7 @@
 window.REKLAM = {
   /* AdSense yayıncı kimliği: AdSense → Hesap → Hesap bilgileri → "Yayıncı kimliği".
      "ca-pub-" ile başlar, ör. 'ca-pub-1234567890123456'. ads.txt dosyasına da aynı numara yazılır. */
-  yayinci: '',
+  yayinci: 'ca-pub-6217462061008133',
 
   /* Elle yerleştirilen "yazı içi" reklam birimi (isteğe bağlı).
      AdSense → Reklamlar → Reklam birimine göre → "Makale içi" → oluştur; verilen koddaki

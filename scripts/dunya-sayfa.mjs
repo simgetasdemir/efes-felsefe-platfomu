@@ -59,11 +59,14 @@ const html = `<!doctype html>
 <link rel="stylesheet" href="/ulke-atlasi.css">
 <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Antikyol', url: 'https://antikyol.com/', inLanguage: ['en', 'tr'], alternateName: ['World Philosophy Route', 'Dünya Felsefe Rotası'] })}</script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
+<!-- Vercel Web Analytics (çerezsiz sayfa görüntüleme sayacı) -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="ev">
 <header class="site-ust">
   <a class="marka-ana" href="/" aria-label="Antikyol"><img src="/logo.svg" alt="" width="36" height="36"><span class="marka-yazi">antikyol</span></a>
-  <nav class="site-nav" aria-label="Site"><a href="/passport">Passport</a></nav>
+  <nav class="site-nav" aria-label="Site"><a href="/passport">Passport</a><a href="/events">Events</a></nav>
   <div class="dil" role="group" aria-label="Dil / Language"><button type="button" data-dil="en">EN</button><button type="button" data-dil="tr">TR</button></div>
 </header>
 <main class="kure-bolum" id="kure-bolum" aria-labelledby="baslik">

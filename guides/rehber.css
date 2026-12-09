@@ -171,3 +171,8 @@ footer{max-width:760px;margin:0 auto;padding:0 16px 40px;font-family:var(--ui);f
 .cta.plan a span{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--okra)}
 .cta.plan a[data-tur]{background:var(--okra);color:var(--koyu);box-shadow:none}
 .cta.plan a[data-tur] span{color:var(--koyu);opacity:.7}
+/* Diğer sayfalardaki "saha rehberi" kutusu (mekân, rehber ve sanal yürüyüş sayfaları) */
+.saha-kutu{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--ince);border-left:4px solid var(--altin,#C9A15B);border-radius:16px;padding:14px 16px;margin:18px 0;text-decoration:none;color:var(--koyu)}
+.saha-kutu b{display:block;font-size:19px}
+.saha-kutu small{display:block;font:14px/1.4 'Inter',system-ui,sans-serif;color:var(--soluk)}
+.saha-kutu .ok{margin-left:auto;font-size:22px;color:var(--toprak)}

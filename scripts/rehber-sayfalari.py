@@ -42,7 +42,22 @@ def planla(baslik, geceler, turlar=()):
 
 ACIKLAMA = '<p class="not" data-aciklama hidden>Some links on this page are affiliate links (Hotels.com, GetYourGuide, Viator). If you book through them, this site may earn a commission at no extra cost to you.</p>'
 
-def sayfa(slug, baslik, aciklama, etiket, giris, ozet, govde, ilgili, sss=()):
+# Ören yerinde ücretsiz saha rehberleri (scripts/saha-sayfa.mjs üretir; Efes'inki /efes uygulamasıdır)
+SAHA = {'efes': ('/efes', 'Ephesus', 'Heraclitus'), 'hierapolis': ('/field/hierapolis-pamukkale', 'Hierapolis and Pamukkale', 'Epictetus'),
+        'troya': ('/field/troy', 'Troy', 'Homer'), 'bergama': ('/field/pergamon', 'Pergamon', 'Galen')}
+
+def saha_kutu(yerler):
+    if not yerler: return ''
+    if len(yerler) == 1:
+        adres, ad, kisi = SAHA[yerler[0]]
+        b, k = f'Going to {ad}? Take the free field guide', f'A self-guided audio walk for your phone: stop by stop on site with {kisi}. Look, listen, think and collect stamps. Works offline, in English and Turkish.'
+    else:
+        adres = '/field/'
+        adlar = [SAHA[y][1] for y in yerler]
+        b, k = 'Free field guides for this trip', 'Self-guided audio walks for your phone at ' + ', '.join(adlar[:-1]) + ' and ' + adlar[-1] + ': stop by stop on site with a philosopher. Works offline, in English and Turkish.'
+    return f'<a class="saha-kutu" href="{adres}"><span><b>{e(b)}</b><small>{e(k)}</small></span><span class="ok" aria-hidden="true">→</span></a>'
+
+def sayfa(slug, baslik, aciklama, etiket, giris, ozet, govde, ilgili, sss=(), saha=()):
     adres = (ALAN + '/guides/' + slug) if ALAN else ''
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": baslik, "description": aciklama, "inLanguage": "en",
           "about": {"@type": "Place", "name": etiket}, "isPartOf": {"@type": "WebSite", "name": "Antikyol", "url": "https://antikyol.com/"}}
@@ -87,7 +102,7 @@ def sayfa(slug, baslik, aciklama, etiket, giris, ozet, govde, ilgili, sss=()):
 <h1>{e(baslik)}</h1>
 <p class="giris">{giris}</p>
 <div class="ozet"><b>In short</b><ul>{''.join('<li>' + x + '</li>' for x in ozet)}</ul></div>
-{govde}
+{saha_kutu(saha)}{govde}
 {sss_html}
 {ACIKLAMA}
 <h2>Keep exploring</h2>
@@ -132,7 +147,7 @@ SAYFALAR.append(dict(
 <blockquote>Upon those who step into the same rivers, different and again different waters flow.</blockquote>
 <p class="not">Heraclitus, fragment DK B12. See the Stanford Encyclopedia of Philosophy entry on Heraclitus for the debate about what he meant.</p>
 ''',
-  ilgili=[('/guides/how-to-visit-ephesus', 'How to visit Ephesus'), ('/guides/ephesus-to-pamukkale-itinerary', 'Ephesus to Pamukkale in 4 days'), ('/turkey#efes', 'Ephesus on the philosophy map')]))
+  ilgili=[('/guides/how-to-visit-ephesus', 'How to visit Ephesus'), ('/guides/ephesus-to-pamukkale-itinerary', 'Ephesus to Pamukkale in 4 days'), ('/turkey#efes', 'Ephesus on the philosophy map')], saha=['efes']))
 
 # ---------------------------------------------------------------- Efes-Pamukkale rotası
 SAYFALAR.append(dict(
@@ -167,7 +182,7 @@ SAYFALAR.append(dict(
 <h2>Getting around</h2>
 <p>A rental car gives you the most freedom on this route. Without a car, buses connect Selçuk with Denizli, the city nearest to Pamukkale, and day tours run to most of the sites. Drive times above are approximate.</p>
 ''',
-  ilgili=[('/guides/where-to-stay-in-ephesus', 'Where to stay for Ephesus'), ('/guides/where-to-stay-in-pamukkale', 'Where to stay in Pamukkale'), ('/guides/how-to-get-to-pamukkale', 'How to get to Pamukkale')]))
+  ilgili=[('/guides/where-to-stay-in-ephesus', 'Where to stay for Ephesus'), ('/guides/where-to-stay-in-pamukkale', 'Where to stay in Pamukkale'), ('/guides/how-to-get-to-pamukkale', 'How to get to Pamukkale')], saha=['efes', 'hierapolis']))
 
 # ---------------------------------------------------------------- Pamukkale
 SAYFALAR.append(dict(
@@ -203,7 +218,7 @@ SAYFALAR.append(dict(
        ('How many nights do you need in Pamukkale?', 'One night is enough for most people: arrive in the afternoon, see the terraces at sunset, and visit Hierapolis early the next morning. Stay two nights to add a day trip to Aphrodisias.'),
        ('Can you walk from Pamukkale village to the travertines?', 'Yes. The lower entrance to the terraces is at the edge of the village, so most guesthouses are a short walk away.'),
        ('Is Karahayıt worth it?', 'Choose Karahayıt for a resort hotel with thermal pools. It is a few kilometres north of Hierapolis, so you will need a car, taxi or minibus to reach the site.')],
-  ilgili=[('/guides/how-to-get-to-pamukkale', 'How to get to Pamukkale'), ('/guides/ephesus-to-pamukkale-itinerary', 'Ephesus to Pamukkale in 4 days'), ('/turkey#hierapolis', 'Hierapolis on the philosophy map')]))
+  ilgili=[('/guides/how-to-get-to-pamukkale', 'How to get to Pamukkale'), ('/guides/ephesus-to-pamukkale-itinerary', 'Ephesus to Pamukkale in 4 days'), ('/turkey#hierapolis', 'Hierapolis on the philosophy map')], saha=['hierapolis']))
 
 # ---------------------------------------------------------------- İstanbul
 SAYFALAR.append(dict(
@@ -363,7 +378,7 @@ SAYFALAR.append(dict(
        ('What is the best time to visit Ephesus?', 'Spring (April to early June) and autumn (September and October). In any season, go as soon as the gates open: by late morning the site is hot and busy with tour groups.'),
        ('Are the Terrace Houses worth it?', 'Yes, for most visitors. They are the best-preserved Roman houses in the region, with paintings and mosaics, and they are less crowded than the main street.'),
        ('Where should I stay for Ephesus?', 'Selçuk is the closest town, about 3 km from the ruins. Şirince is a quiet village above it, and Kuşadası is a beach resort about 20 km away. See <a href="/guides/where-to-stay-in-ephesus">where to stay for Ephesus</a>.')],
-  ilgili=[('/guides/how-to-visit-ephesus', 'How to visit Ephesus: gates, tickets and timing'), ('/guides/where-to-stay-in-ephesus', 'Where to stay for Ephesus'), ('/places/ephesus', 'Ephesus and Heraclitus')]))
+  ilgili=[('/guides/how-to-visit-ephesus', 'How to visit Ephesus: gates, tickets and timing'), ('/guides/where-to-stay-in-ephesus', 'Where to stay for Ephesus'), ('/places/ephesus', 'Ephesus and Heraclitus')], saha=['efes']))
 
 # Hedef: "Cappadocia itinerary", "3 days in Cappadocia"
 SAYFALAR.append(dict(
@@ -498,7 +513,7 @@ SAYFALAR.append(dict(
        ('How far is Troy from Istanbul?', 'About five to six hours by road to Çanakkale, then 30 to 40 minutes to the site. Day tours from Istanbul exist but are long; one night in Çanakkale is better.'),
        ('Was the Trojan War real?', 'No one knows for sure. Troy was a real, large Bronze Age city that was destroyed more than once; whether a war like the one in the Iliad happened is still debated.'),
        ('How long do you need at Troy?', 'About two hours on the site and one to two hours in the Troy Museum.')],
-  ilgili=[('/places/troy', 'Troy and Homer'), ('/guides/turkey-ancient-sites-7-day-itinerary', 'Troy to Pamukkale in 7 days'), ('/places/assos', 'Assos and Aristotle')]))
+  ilgili=[('/places/troy', 'Troy and Homer'), ('/guides/turkey-ancient-sites-7-day-itinerary', 'Troy to Pamukkale in 7 days'), ('/places/assos', 'Assos and Aristotle')], saha=['troya']))
 
 # Hedef: "best ancient ruins in Turkey"
 SAYFALAR.append(dict(
@@ -554,7 +569,7 @@ SAYFALAR.append(dict(
   sss=[('What is the most impressive ancient site in Turkey?', 'For most visitors, Ephesus: it is the most complete Roman city in the region. For age, Göbekli Tepe; for setting, Mount Nemrut at sunrise.'),
        ('Does Turkey have more Greek ruins than Greece?', 'Many guides say so. Western Türkiye, ancient Ionia, Aeolis, Caria and Lycia, was full of Greek cities, and many are well preserved because they were abandoned rather than built over.'),
        ('Which ruins can you combine in one trip?', 'Ephesus, Miletus, Priene, Didyma, Aphrodisias and Hierapolis are all within a few hours of each other on the Aegean side, and make a good four- or five-day route.')],
-  ilgili=[('/guides/turkey-ancient-sites-7-day-itinerary', 'A 7-day ancient sites road trip'), ('/guides/turkey-history-itinerary-10-days', 'A 10-day history itinerary'), ('/guides/ancient-greek-philosophers-from-turkey', 'Philosophers from Türkiye')]))
+  ilgili=[('/guides/turkey-ancient-sites-7-day-itinerary', 'A 7-day ancient sites road trip'), ('/guides/turkey-history-itinerary-10-days', 'A 10-day history itinerary'), ('/guides/ancient-greek-philosophers-from-turkey', 'Philosophers from Türkiye')], saha=['efes', 'hierapolis', 'troya', 'bergama']))
 
 # Hedef: "Turkey itinerary 10 days"
 SAYFALAR.append(dict(
@@ -679,7 +694,7 @@ SAYFALAR.append(dict(
        ('Are the Terrace Houses worth it?', 'Yes, for most visitors. They are the best preserved Roman houses in the city, with wall paintings and mosaics, and they are under a roof, which is welcome on a hot day. They need a separate ticket.'),
        ('Can you visit Ephesus without a tour?', 'Yes. The site is well signposted and easy to visit on your own from Selçuk or Kuşadası. A guide or audio guide helps you understand what you are seeing.'),
        ('What is the best time to visit Ephesus?', 'Spring and autumn, at opening time or in the late afternoon. Summer middays are very hot, and cruise groups usually arrive mid-morning.')],
-  ilgili=[('/guides/things-to-do-in-ephesus', '12 things to do in Ephesus and Selçuk'), ('/guides/where-to-stay-in-ephesus', 'Where to stay for Ephesus'), ('/guides/ephesus-to-pamukkale-itinerary', 'Ephesus to Pamukkale in 4 days')]))
+  ilgili=[('/guides/things-to-do-in-ephesus', '12 things to do in Ephesus and Selçuk'), ('/guides/where-to-stay-in-ephesus', 'Where to stay for Ephesus'), ('/guides/ephesus-to-pamukkale-itinerary', 'Ephesus to Pamukkale in 4 days')], saha=['efes']))
 
 # Hedef: "how to get to Pamukkale", "Pamukkale from Ephesus / Antalya / Istanbul"
 SAYFALAR.append(dict(
@@ -719,7 +734,7 @@ SAYFALAR.append(dict(
        ('How do I get from Denizli to Pamukkale?', 'By minibus (dolmuş) from the lower level of the Denizli bus station, in about 30 to 40 minutes, or by taxi.'),
        ('How far is Pamukkale from Ephesus?', 'About 190 km, or roughly three hours by car, train or bus from Selçuk, the town next to Ephesus.'),
        ('Can you do Pamukkale as a day trip?', 'Yes, from Selçuk, Kuşadası or even Antalya, but it means six to eight hours on the road. One night in Pamukkale lets you see the terraces at sunset and early morning, when they are at their best.')],
-  ilgili=[('/guides/where-to-stay-in-pamukkale', 'Where to stay in Pamukkale'), ('/guides/ephesus-to-pamukkale-itinerary', 'Ephesus to Pamukkale in 4 days'), ('/places/hierapolis-pamukkale', 'Hierapolis and Epictetus')]))
+  ilgili=[('/guides/where-to-stay-in-pamukkale', 'Where to stay in Pamukkale'), ('/guides/ephesus-to-pamukkale-itinerary', 'Ephesus to Pamukkale in 4 days'), ('/places/hierapolis-pamukkale', 'Hierapolis and Epictetus')], saha=['hierapolis']))
 
 # Hedef: "Turkey 7 day itinerary ancient sites", "Turkey ruins road trip"
 SAYFALAR.append(dict(
@@ -771,7 +786,7 @@ SAYFALAR.append(dict(
        ('Do I need a car for this route?', 'A car makes it much easier, as Troy, Assos, the Asklepieion and Aphrodisias are outside the towns. Without one, buses connect Çanakkale, Bergama, Selçuk and Denizli, but you will need more time and some taxis.'),
        ('Where should I start and finish?', 'Start in Istanbul or Çanakkale and finish at Denizli, which has flights back to Istanbul. You can also do the route in reverse, or start in İzmir for a shorter version.'),
        ('Which is the best ancient site on this route?', 'Ephesus is the most complete city, but many visitors are most moved by Aphrodisias, which is quieter, or by the theatre of Pergamon on its steep hillside.')],
-  ilgili=[('/guides/best-ancient-ruins-in-turkey', 'The 15 best ancient ruins in Türkiye'), ('/guides/visiting-troy-turkey', 'Visiting Troy'), ('/guides/how-to-visit-ephesus', 'How to visit Ephesus'), ('/guides/how-to-get-to-pamukkale', 'How to get to Pamukkale')]))
+  ilgili=[('/guides/best-ancient-ruins-in-turkey', 'The 15 best ancient ruins in Türkiye'), ('/guides/visiting-troy-turkey', 'Visiting Troy'), ('/guides/how-to-visit-ephesus', 'How to visit Ephesus'), ('/guides/how-to-get-to-pamukkale', 'How to get to Pamukkale')], saha=['troya', 'bergama', 'efes', 'hierapolis']))
 
 # ---------------------------------------------------------------- Merkez sayfa
 SAYFALAR.append(dict(

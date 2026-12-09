@@ -41,6 +41,11 @@ const FELSEFE = kum.window.FELSEFE, OKUMA = kum.window.OKUMA_ARSLAN || {};
 const fvYol = path.join(KOK, 'foto-veri.js'), gfKum = { window: {} };
 if (fs.existsSync(fvYol)) vm.runInNewContext(fs.readFileSync(fvYol, 'utf8'), gfKum);
 const FOTOLAR = gfKum.window.FOTOLAR || {};
+/* saha-veri.js: ören yerinde saha rehberi olan yerler (/field/<slug>); Efes'inki /efes uygulamasının Gezi sekmesi */
+const shKum = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(KOK, 'saha-veri.js'), 'utf8'), shKum);
+const SAHA_YER = new Set(Object.values(shKum.window.SAHA).map(x => x.yer));
+const sahaAdres = id => id === 'efes' ? '/efes' : SAHA_YER.has(id) ? '/field/' + SLUG[id] : null;
+const sahaKutu = (yer, kisi) => { const a = sahaAdres(yer.id); return a ? `<a class="saha-kutu" href="${a}"><span><b>Going to ${e(yer.en.ad)}? Take the free field guide</b><small>A self-guided audio walk for your phone: stop by stop on site with ${e(kisi)}. Look, listen, think and collect stamps. Works offline, in English and Turkish.</small></span><span class="ok" aria-hidden="true">→</span></a>` : ''; };
 
 const e = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const enc = encodeURIComponent;
@@ -132,7 +137,7 @@ YERLER.forEach((yer, i) => {
 <div class="yer-duzen">
 <aside class="icindekiler" aria-label="On this page">@@ICINDEKILER@@</aside>
 <main class="yer-sayfa" style="--r:${renk}">
-<p class="giris">${e(m.neden)}</p>
+<p class="giris">${e(m.neden)}</p>${sahaKutu(yer, m.kim.split(/[,;]/)[0])}
 <p class="kim"><b>Who:</b> ${e(m.kim)}</p>
 ${soz}
 
@@ -220,7 +225,7 @@ YERLER.forEach((yer, i) => {
   duraklar.push(`<section class="durak giris-durak" id="d0">${gorsel(0)}<div class="gz-metin"><small class="gz-no">${e(yer.yunan)}</small><h1>Walk through ${e(m.ad)}</h1><p class="gz-alt">${e(m.kim)} · ${e(m.donem)} · ${e(m.il)}</p><p>${e(m.neden)}</p>${s && !s.eser ? `<blockquote>“${e(s.en)}”<cite>${e(s.kaynakEn || s.kaynak)}</cite></blockquote>` : ''}<a class="gz-basla" href="#d1">Begin the walk ↓</a></div></section>`);
   m.rota.forEach((r, k) => duraklar.push(`<section class="durak" id="d${k + 1}">${gorsel(k + 1)}<div class="gz-metin"><small class="gz-no">Stop ${k + 1} of ${m.rota.length}</small><h2>${e(r[0])}</h2><p class="gz-ilk">${e(r[1])}</p>${fikir(k)}</div></section>`));
   const son = m.rota.length + 1;
-  duraklar.push(`<section class="durak son-durak" id="d${son}">${gorsel(son)}<div class="gz-metin"><small class="gz-no">Before you leave</small><h2>Sit for a moment</h2><p>${e(Dr.dinle)}</p><div class="gz-fikir dusun"><small>Think</small><p>${e(Dr.soru)}</p></div>${yer.id in OKUMA ? `<p class="gz-okuma">Further reading in Turkish: Ahmet Arslan, <i>İlkçağ Felsefe Tarihi</i>${OKUMA[yer.id] ? ', ' + e(OKUMA[yer.id].replace('Cilt', 'Vol.')) : ''}.</p>` : ''}<div class="gz-son-linkler"><a href="/places/${slug}">Read the full entry →</a>${yer.rehber ? '<a href="/efes">Open the full Ephesus experience →</a>' : ''}<a href="/turkey#${yer.id}">Back to the map</a></div></div></section>`);
+  duraklar.push(`<section class="durak son-durak" id="d${son}">${gorsel(son)}<div class="gz-metin"><small class="gz-no">Before you leave</small><h2>Sit for a moment</h2><p>${e(Dr.dinle)}</p><div class="gz-fikir dusun"><small>Think</small><p>${e(Dr.soru)}</p></div>${yer.id in OKUMA ? `<p class="gz-okuma">Further reading in Turkish: Ahmet Arslan, <i>İlkçağ Felsefe Tarihi</i>${OKUMA[yer.id] ? ', ' + e(OKUMA[yer.id].replace('Cilt', 'Vol.')) : ''}.</p>` : ''}<div class="gz-son-linkler">${sahaAdres(yer.id) ? `<a href="${sahaAdres(yer.id)}">On site? Free field guide →</a>` : ''}<a href="/places/${slug}">Read the full entry →</a>${yer.rehber ? '<a href="/efes">Open the full Ephesus experience →</a>' : ''}<a href="/turkey#${yer.id}">Back to the map</a></div></div></section>`);
   const adres = '/walk/' + slug;
   const baslik = `Virtual walk through ${m.ad}: ${m.kim.split(/[,;]/)[0]} stop by stop`;
   const ld = { '@context':'https://schema.org', '@type':'Article', headline:baslik, about:m.ad, isPartOf:(ALAN || '') + '/places/' + slug };

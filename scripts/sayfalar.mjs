@@ -102,6 +102,7 @@ ${ALAN ? `<link rel="canonical" href="${ALAN}${adres}">\n<meta property="og:url"
 <!-- Vercel Web Analytics (çerezsiz sayfa görüntüleme sayacı) -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/analitik.js"></script>
 </head>
 <body>
 ${ust()}`;

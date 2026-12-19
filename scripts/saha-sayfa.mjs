@@ -66,6 +66,7 @@ function bas(baslik, aciklama, adres, ld, gorsel){
 <!-- Vercel Web Analytics (çerezsiz sayfa görüntüleme sayacı) -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/analitik.js"></script>
 </head>
 <body class="saha-govde">
 ${ust()}`;

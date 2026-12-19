@@ -52,7 +52,7 @@
       ]
     },
     {
-      "source": "/(ortaklik|reklam).js",
+      "source": "/(ortaklik|reklam|analitik).js",
       "headers": [
         {
           "key": "Cache-Control",

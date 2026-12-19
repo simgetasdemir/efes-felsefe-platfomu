@@ -115,6 +115,10 @@ Haritadaki ve rehber sayfalarındaki tüm otel ve tur düğmeleri `ortaklik.js` 
 
 Bir sağlayıcıyı tamamen gizlemek için `goster: false` yap.
 
+### Google Analytics 4 (tek ayar yeri: `analitik.js`)
+
+Ölçüm kimliği (`G-…`) `analitik.js` içindeki `olcum` alanında. Tüm sayfalar bu dosyayı Vercel Web Analytics satırının ardından yükler; üreteçler (`scripts/*.mjs`, `scripts/rehber-sayfalari.py`) satırı kendiliğinden ekler. AEA, Birleşik Krallık ve İsviçre için Consent Mode varsayılanı "reddedildi"dir; onay AdSense'in Google onay penceresinden gelir.
+
 ### Reklamlar (Google AdSense, tek ayar yeri: `reklam.js`)
 
 Reklamlar yalnızca mekân sayfalarında (`/places/...`) ve rehber yazılarında (`/guides/...`) yüklenir. Ana sayfa küresi, `/turkey`, ülke sayfaları, `/efes`, `/walk` ve `/passport` reklamsızdır; küre ve kaydırma/klavye gezintisi etkilenmez. `reklam.js` içinde `yayinci` boşken hiçbir şey yüklenmez.

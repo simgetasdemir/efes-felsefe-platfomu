@@ -37,6 +37,32 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(dans\\.antikyol\\.com|efes-felsefe-platfomu-git-dans-yonlendirme.*)"
+        }
+      ],
+      "destination": "/dans"
+    },
+    {
+      "source": "/:dosya(dans(?:-veri|-kure|-logo)?\\.(?:css|js|svg)|og-dans\\.jpg)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(dans\\.antikyol\\.com|efes-felsefe-platfomu-git-dans-yonlendirme.*)"
+        }
+      ],
+      "destination": "/dans/:dosya"
+    },
+    {
+      "source": "/",
+      "destination": "/anasayfa"
+    }
+  ],
   "headers": [
     {
       "source": "/(harita-veri|felsefe-veri).js",

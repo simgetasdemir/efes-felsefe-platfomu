@@ -2,6 +2,11 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/philosophy",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/turkiye",
       "destination": "/turkey",
       "permanent": true
@@ -18,7 +23,7 @@
     },
     {
       "source": "/world",
-      "destination": "/philosophy",
+      "destination": "/",
       "permanent": true
     },
     {

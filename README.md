@@ -7,11 +7,9 @@ Bu paket, Claude dışında kendi alan adında, herkese açık yayınlamak için
 
 | Dosya | Ne işe yarar |
 |---|---|
-| `index.html`, `dans.css`, `dans.js` | Ana sayfa: dünyanın dans takvimi, aynalı küre, Dans Pasaportu, etkinlik başvurusu. |
-| `dans-veri.js` | Dans etkinlikleri. Yeni etkinlik buraya eklenir; tarihi bir kaynakta görülmeyen etkinlik eklenmez. |
-| `dans-kure.js` | Kürenin kara ve deniz aynaları (`node scripts/dans-kure.mjs` üretir). |
-| `philosophy.html` | Dünya Felsefe Rotası küresi, `/philosophy` (`node scripts/dunya-sayfa.mjs` üretir, elle düzenleme). Eskiden ana sayfaydı. |
+| `index.html` | Ana sayfa: Dünya Felsefe Rotası küresi (`node scripts/dunya-sayfa.mjs` üretir, elle düzenleme). |
 | `turkey.html` | Türkiye Felsefe Haritası (`/turkey`). |
+| `dans/` | Dans sitesi (dans.antikyol.com): dünyanın dans takvimi, aynalı küre, Dans Pasaportu. Etkinlikler `dans/dans-veri.js` içinde; tarihi bir kaynakta görülmeyen etkinlik eklenmez. `dans/dans-kure.js` dosyasını `node scripts/dans-kure.mjs` üretir. |
 | `efes.html` | Efes uygulaması (`/efes` adresinde): ekranlar, metinler, görseller. |
 | `harita-veri.js`, `felsefe-veri.js` | Harita çizgileri ve Düşünce sekmesi içerikleri. |
 | `vercel.json` | Kısa adresler (`/efes`), eski `/turkiye/` adresinin ana sayfaya yönlendirilmesi, önbellek ayarları. |

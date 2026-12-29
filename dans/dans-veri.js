@@ -1,6 +1,6 @@
-/* Ana sayfadaki dans takviminin verisi. Elle düzenlenir.
+/* Dans takviminin (dans.antikyol.com) verisi. Elle düzenlenir.
    Yeni etkinlik eklemek için DANS listesine bir kayıt ekle:
-     id      : adreste görünen kısa ad (antikyol.com/#juste-debout). Yalnızca küçük harf, rakam, tire.
+     id      : adreste görünen kısa ad (dans.antikyol.com/#juste-debout). Yalnızca küçük harf, rakam, tire.
      tur     : latin | tango | sahne | sokak (birden fazla olabilir; ilki rengi belirler)
      bas/son : "YYYY-AA-GG". Haftalık gecelerde bunların yerine hafta: 0 (pazar) … 6 (cumartesi) ve saat yazılır.
      bekle   : tarihi açıklanmamış etkinliklerde beklenen ay, "YYYY-AA"

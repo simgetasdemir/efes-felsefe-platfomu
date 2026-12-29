@@ -1,4 +1,4 @@
-// index.html (ana sayfa) üretir (Dünya Felsefe Rotası). Kaynak: dunya-veri.js + dunya-foto.js.
+// philosophy.html (/philosophy) üretir (Dünya Felsefe Rotası). Kaynak: dunya-veri.js + dunya-foto.js.
 // Çalıştır: node scripts/dunya-sayfa.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,7 +21,7 @@ const ORT_SURUM = crypto.createHash('md5').update(fs.readFileSync(path.join(KOK,
 const IKON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>';
 const sayfalar = S.sayfalar('en');
 
-const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'World Philosophy Route', description: '29 places where philosophy was made, from Miletus to Kyoto, in five eras.', url: 'https://antikyol.com/',
+const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'World Philosophy Route', description: '29 places where philosophy was made, from Miletus to Kyoto, in five eras.', url: 'https://antikyol.com/philosophy',
   itemListElement: V.duraklar.map((x, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'TouristAttraction', name: x.en.ad, description: x.en.fikir, geo: { '@type': 'GeoCoordinates', latitude: x.lat, longitude: x.lon }, address: { '@type': 'PostalAddress', addressCountry: x.en.ulke } } })) };
 
 const html = `<!doctype html>
@@ -32,7 +32,7 @@ const html = `<!doctype html>
 <title>Antikyol · World Philosophy Route: 29 places from Miletus to Kyoto</title>
 <meta name="description" content="A 3D globe route through 2,600 years of philosophy: Miletus, Ephesus, Athens, Varanasi, Qufu, Alexandria, Baghdad, Córdoba, Timbuktu, Isfahan, Königsberg, Kyoto and more. Short sourced entries, Commons photos and a question to think about at every stop, plus a philosophy map of Türkiye.">
 <meta name="theme-color" content="#14202E">
-<link rel="canonical" href="https://antikyol.com/">
+<link rel="canonical" href="https://antikyol.com/philosophy">
 <link rel="icon" href="/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/og-kare.png">
 <link rel="manifest" href="/harita.webmanifest">
@@ -45,7 +45,7 @@ const html = `<!doctype html>
 <meta property="og:locale:alternate" content="tr_TR">
 <meta property="og:title" content="World Philosophy Route: from Miletus to Kyoto">
 <meta property="og:description" content="29 places, five eras, 2,600 years of thought on a 3D globe.">
-<meta property="og:url" content="https://antikyol.com/">
+<meta property="og:url" content="https://antikyol.com/philosophy">
 <meta property="og:image" content="https://antikyol.com/og-dunya.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -107,5 +107,5 @@ ${sayfalar}
 </body>
 </html>
 `;
-fs.writeFileSync(path.join(KOK, 'index.html'), html);
-console.log('index.html', html.length, 'bayt');
+fs.writeFileSync(path.join(KOK, 'philosophy.html'), html);
+console.log('philosophy.html', html.length, 'bayt');

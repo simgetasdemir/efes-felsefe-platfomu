@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>antikyol dans takvimi</title>
+<meta name="description" content="Dünyanın dört yanından dans festivalleri, kongreler, battle’lar ve dans geceleri tek takvimde. Latin, tango, çağdaş, bale ve sokak dansı. Gittiğin geceleri Dans Pasaportu’nda topla.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#d21f33">
+<link rel="canonical" href="https://dans.antikyol.com/">
+<link rel="icon" href="dans-logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="antikyol"><meta property="og:title" content="Dünyanın dans takvimi"><meta property="og:description" content="Festivaller, kongreler, battle’lar ve dans geceleri tek kürede."><meta property="og:url" content="https://dans.antikyol.com/"><meta property="og:locale" content="tr_TR"><meta property="og:image" content="https://dans.antikyol.com/og-dans.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script>if(location.pathname==='/dans')location.replace('/dans/'+location.hash)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..125,400..900&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="dans.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"antikyol dans","url":"https://dans.antikyol.com/","inLanguage":["tr","en"],"alternateName":["Dünyanın dans takvimi","The world’s dance calendar"]}</script>
+<!-- Vercel Web Analytics (çerezsiz sayfa görüntüleme sayacı) -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<section class="salon" id="salon">
+  <canvas id="isik" aria-hidden="true"></canvas>
+  <header class="ust">
+    <a class="marka" href="#salon"><img src="dans-logo.svg" alt="" width="38" height="38">antikyol</a>
+    <nav aria-label="Bölümler"><a href="#takvim" data-t="n1">Takvim</a><a href="#pasaport" data-t="n2">Pasaport</a><a href="#ekle" data-t="n3">Etkinlik ekle</a><a href="#felsefe" data-t="n4">Felsefe</a></nav>
+    <div class="dil" role="group" aria-label="Dil / Language"><button type="button" data-dil="tr">TR</button><button type="button" data-dil="en">EN</button></div>
+  </header>
+  <div class="giris">
+    <div class="soz">
+      <h1 data-t="h1">Dünyanın dans takvimi</h1>
+      <p data-t="alt">Festivaller, kongreler, battle’lar ve dans geceleri tek kürede. Küreyi çevir, bir ışığa dokun, etkinliği aç.</p>
+      <div class="turler" id="turler" role="group" aria-label="Dans türü"></div>
+      <div class="siradaki" id="siradaki"></div>
+    </div>
+    <div class="top" id="top"><button type="button" class="fener" id="fener" hidden></button></div>
+  </div>
+</section>
+
+<section class="takvim" id="takvim">
+  <div class="bas">
+    <h2 data-t="takvim">Takvim</h2>
+    <p id="sayi" role="status"></p>
+    <div class="suz">
+      <label class="ara"><span data-t="ara">Ara</span><input id="ara" type="search" placeholder="Şehir, etkinlik ya da mekân" autocomplete="off"></label>
+      <label><span data-t="ulke">Ülke</span><select id="ulke"></select></label>
+      <button type="button" class="dugme cizgi" id="benim" aria-pressed="false" data-t="benim">Yalnızca gideceklerim</button>
+    </div>
+  </div>
+  <div id="liste"></div>
+  <p class="dip" id="kontrol"></p>
+</section>
+
+<section class="pasaport" id="pasaport">
+  <div class="kimlik">
+    <h2 data-t="pas">Dans pasaportun</h2>
+    <p data-t="pasalt">Gittiğin her gece bir damga olur. Her dans türünün damgası ayrıdır.</p>
+    <label class="ad"><span data-t="ad">Adın</span><input id="ad" maxlength="40" autocomplete="given-name"></label>
+    <dl id="ozet"></dl>
+    <div id="plan"></div>
+  </div>
+  <div class="defter">
+    <div class="sayfa" id="damgalar"></div>
+    <details id="gecmis"><summary data-t="gecmis">Geçmişte gittiğin bir geceyi ekle</summary>
+      <form id="fg">
+        <label class="g"><span data-t="fad">Etkinliğin adı</span><input id="g-ad" required maxlength="60"></label>
+        <label><span data-t="fsehir">Şehir</span><input id="g-sehir" required maxlength="30"></label>
+        <label><span data-t="ftur">Dans türü</span><select id="g-tur" class="tursec"></select></label>
+        <label><span data-t="ftarih">Tarih</span><input id="g-tarih" type="date" required></label>
+        <button class="dugme" data-t="damgala">Damgala</button>
+      </form>
+    </details>
+    <p class="dip" data-t="saklanir">Pasaportun şimdilik yalnızca bu tarayıcıda saklanır.</p>
+  </div>
+</section>
+
+<section class="ekle" id="ekle">
+  <div>
+    <h2 data-t="ekle">Etkinliğini takvime ekle</h2>
+    <p data-t="eklealt">Dans gecesi, atölye, milonga ya da battle düzenliyorsan ücretsiz ekleyelim. Bilgileri kontrol edip yayınlıyoruz.</p>
+  </div>
+  <form id="fe">
+    <label class="g"><span data-t="fad">Etkinliğin adı</span><input id="e-ad" required maxlength="80"></label>
+    <label><span data-t="ftur">Dans türü</span><select id="e-tur" class="tursec"></select></label>
+    <label><span data-t="fsehirulke">Şehir ve ülke</span><input id="e-sehir" required maxlength="60"></label>
+    <label><span data-t="fbas">Başlangıç</span><input id="e-bas" type="date" required></label>
+    <label><span data-t="fson">Bitiş</span><input id="e-son" type="date"></label>
+    <label><span data-t="fmekan">Mekân</span><input id="e-mekan" maxlength="80"></label>
+    <label><span data-t="flink">Etkinliğin sayfası</span><input id="e-link" type="url" required placeholder="https://"></label>
+    <div class="g"><button class="dugme koyu" data-t="hazirla">Başvuruyu hazırla</button></div>
+    <div class="g hazir" id="hazir" hidden><p><span data-t="hazir">Başvurun hazır. E-postayla gönder ya da metni kopyalayıp şu adrese yolla:</span> <b id="adres"></b></p><pre id="metin" tabindex="0"></pre><div class="sira"><a class="dugme koyu" id="posta" href="#" data-t="posta">E-postayla gönder</a><button type="button" class="dugme cizgi" id="kopya" data-t="kopya">Metni kopyala</button></div></div>
+  </form>
+</section>
+
+<footer id="felsefe">
+  <div><h2 data-t="fel">Felsefe rotaları antikyol.com’da</h2><p data-t="felalt">antikyol antik kentlerde başladı. Haritalar, rehberler ve Felsefe Pasaportu ana sitede.</p></div>
+  <ul><li><a href="https://antikyol.com/" data-t="f1">Dünya Felsefe Rotası</a></li><li><a href="https://antikyol.com/turkey" data-t="f2">Türkiye Felsefe Haritası</a></li><li><a href="https://antikyol.com/passport" data-t="f3">Felsefe Pasaportu</a></li><li><a href="https://antikyol.com/privacy" data-t="f4">Gizlilik</a></li></ul>
+</footer>
+
+<dialog id="d" aria-labelledby="d-ad"><button type="button" class="kapat" id="kapat" aria-label="Kapat">×</button><div id="d-ic"></div></dialog>
+<script src="dans-kure.js"></script>
+<script src="dans-veri.js"></script>
+<script src="dans.js"></script>
+</body>
+</html>

@@ -105,7 +105,7 @@ ${u.yerler.map((y, i) => madde(u, y, i)).join('\n')}
 </section>
 </main>
 <footer class="alt">
-  <nav aria-label="Site">${ULKELER.map(x => `<a href="${x.href}">${iki(h(x.ad.en), h(x.ad.tr))}</a>`).join('')}<a href="/philosophy">${iki('World route', 'Dünya rotası')}</a><a href="/places/">${iki('All Türkiye places', 'Türkiye mekânları')}</a><a href="/passport">${iki('Passport', 'Pasaport')}</a></nav>
+  <nav aria-label="Site">${ULKELER.map(x => `<a href="${x.href}">${iki(h(x.ad.en), h(x.ad.tr))}</a>`).join('')}<a href="/">${iki('World route', 'Dünya rotası')}</a><a href="/places/">${iki('All Türkiye places', 'Türkiye mekânları')}</a><a href="/passport">${iki('Passport', 'Pasaport')}</a></nav>
   <p>${iki('Sources: Stanford Encyclopedia of Philosophy and the sites named in each entry.', 'Kaynaklar: Stanford Encyclopedia of Philosophy ve her maddede adı geçen siteler.')} © Antikyol</p>
 </footer>
 <script src="/ortaklik.js?v=${V.ort}"></script>

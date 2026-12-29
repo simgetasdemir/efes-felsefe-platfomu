@@ -1,6 +1,6 @@
 /* Felsefe Haritası + Efes: ören yerinde internet zayıf olabilir. Önce ağdan dener, olmazsa kayıtlı kopyayı açar. */
-var KAYIT = 'felsefe-v38';
-var TEMEL = ['/', '/turkey', '/dunya.js', '/dunya.css', '/dunya-veri.js', '/dunya-foto.js', '/dunya-sayfalar.js', '/efes', '/ortaklik.js', '/harita-veri.js', '/felsefe-veri.js', '/foto-veri.js', '/yer-veri.js', '/ulke-veri.js', '/ulke-atlasi.js', '/ulke-atlasi.css', '/logo.svg', '/img/kahraman.svg', '/manifest.webmanifest', '/harita.webmanifest', '/ikon-192.png', '/og-kare.png',
+var KAYIT = 'felsefe-v39';
+var TEMEL = ['/', '/dans.css', '/dans.js', '/dans-veri.js', '/dans-kure.js', '/dans-logo.svg', '/philosophy', '/turkey', '/dunya.js', '/dunya.css', '/dunya-veri.js', '/dunya-foto.js', '/dunya-sayfalar.js', '/efes', '/ortaklik.js', '/harita-veri.js', '/felsefe-veri.js', '/foto-veri.js', '/yer-veri.js', '/ulke-veri.js', '/ulke-atlasi.js', '/ulke-atlasi.css', '/logo.svg', '/img/kahraman.svg', '/manifest.webmanifest', '/harita.webmanifest', '/ikon-192.png', '/og-kare.png',
   '/saha.js', '/saha.css', '/guides/rehber.css', '/field/hierapolis-pamukkale', '/field/troy', '/field/pergamon'];
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(KAYIT).then(function(c){ return c.addAll(TEMEL); }));
@@ -22,7 +22,7 @@ self.addEventListener('fetch', function(e){
     }).catch(function(){
       return caches.match(e.request, { ignoreSearch: true }).then(function(m){
         if (m) return m;
-        if (e.request.mode === 'navigate') return caches.match(u.pathname.indexOf('/efes') === 0 ? '/efes' : u.pathname.indexOf('/turkey') === 0 ? '/turkey' : '/');
+        if (e.request.mode === 'navigate') return caches.match(u.pathname.indexOf('/efes') === 0 ? '/efes' : u.pathname.indexOf('/turkey') === 0 ? '/turkey' : u.pathname.indexOf('/philosophy') === 0 ? '/philosophy' : '/');
       });
     })
   );

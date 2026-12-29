@@ -18,7 +18,7 @@
     },
     {
       "source": "/world",
-      "destination": "/",
+      "destination": "/philosophy",
       "permanent": true
     },
     {
